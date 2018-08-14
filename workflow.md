@@ -1,14 +1,26 @@
 1. start
    ```go
    var errs errors.Err
+   var err error
    ```
 1. error occurs in come code somewhere
    ```go
-   err := someFunc()
+   err = someFunc()
    ```
 1. capture and wrap the error to add context
    ```go
    if nil != err {
-	   errs = errors.Wrap(err, 0, "the call to someFunc to do some particular work failed")
+       errs = errors.Wrap(err, 0, "the call to someFunc to do some particular work failed")
+   }
+   ```
+1. do some more work, repeat
+   ```go
+   // if someFunc failed do a thing
+   if nil != err {
+       errs = errors.Wrap(err, 0, "the call to someFunc to do some particular work failed")
+       err = buidSome()
+       if nil != err {
+           errs = errors.Wrap(err, 0, "could not build 'some'")
+	   }
    }
    ```
