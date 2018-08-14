@@ -17,11 +17,11 @@
    ```go
    // if someFunc failed do a thing
    if nil != err {
-       errs = errors.Wrap(err, 0, "the call to someFunc to do some particular work failed")
+       errs = errors.Wrap(err, 0, "the call to someFunc while trying to do allTheWork failed")
        err = buidSome()
        if nil != err {
            errs = errors.Wrap(err, 0, "could not build 'some'")
-	   }
+       }
    }
    ```
 1. return standard error
@@ -30,15 +30,26 @@
        var errs errors.Err
        var err error
 
-	   err = someFunc()
+       err = someFunc()
        // if someFunc failed do a thing
        if nil != err {
-           errs = errors.Wrap(err, 0, "the call to someFunc to do some particular work failed")
+           errs = errors.Wrap(err, 0, "the call to someFunc while trying to do allTheWork failed")
            err = buidSome()
            if nil != err {
                errs = errors.Wrap(err, 0, "could not build 'some'")
            }
-	   }
+       }
+       return errs
+   }
+   ```
+
+1. capture and handle
+   ```go
+   func main() {
+       errs := allTheStuff()
+       for _, err := range errs.(errors.Err) {
+
+       }
    }
    ```
 
