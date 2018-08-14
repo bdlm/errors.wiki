@@ -24,3 +24,30 @@
 	   }
    }
    ```
+1. return standard error
+   ```go
+   func allTheStuff() error {
+       var errs errors.Err
+       var err error
+
+	   err = someFunc()
+       // if someFunc failed do a thing
+       if nil != err {
+           errs = errors.Wrap(err, 0, "the call to someFunc to do some particular work failed")
+           err = buidSome()
+           if nil != err {
+               errs = errors.Wrap(err, 0, "could not build 'some'")
+           }
+	   }
+   }
+   ```
+
+
+
+
+
+
+
+
+
+
