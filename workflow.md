@@ -36,7 +36,7 @@
            errs = errors.Wrap(err, 0, "the call to someFunc while trying to do allTheWork failed")
            err = buidSome()
            if nil != err {
-               errs = errors.Wrap(err, 0, "could not build 'some'")
+               errs = errors.Wrap(err, FailedToBuild, "could not build 'some'")
            }
        }
        return errs
@@ -48,8 +48,12 @@
    func main() {
        errs := allTheStuff()
        for _, err := range errs.(errors.Err) {
-
+           switch err.Err().(type) {
+           case BuildErr:
+                  log.Fatalf("%+v", errs)
+           }
        }
+       log.Errorf("%+v", errs)
    }
    ```
 
